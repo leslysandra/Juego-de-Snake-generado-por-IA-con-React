@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=DotGothic16&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --animate-spin-slow: spin 4s linear infinite;
+  --font-digital: 'VT323', monospace;
+  --font-pixel: 'DotGothic16', sans-serif;
+}
+
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background: url('https://grainy-gradients.vercel.app/noise.svg');
+}
+
+.scanline {
+  width: 100%;
+  height: 100px;
+  z-index: 9998;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.1;
+  position: absolute;
+  bottom: 100%;
+  animation: scanline 10s linear infinite;
+}
+
+@keyframes scanline {
+  0% { bottom: 100%; }
+  80% { bottom: 100%; }
+  100% { bottom: -100px; }
+}
+
+.glitch {
+  position: relative;
+  font-family: var(--font-digital);
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00c1;
+  clip-path: inset(44% 0 56% 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
+  clip-path: inset(44% 0 56% 0);
+  animation: glitch-anim2 1s infinite linear alternate-reverse;
+}
+
+.screen-tear {
+  animation: tear 4s infinite;
+}
+
+@keyframes tear {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(0deg); }
+  21% { transform: skew(10deg); }
+  22% { transform: skew(-10deg); }
+  23% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(12% 0 59% 0); }
+  5% { clip-path: inset(65% 0 11% 0); }
+  10% { clip-path: inset(43% 0 86% 0); }
+  15% { clip-path: inset(98% 0 23% 0); }
+  20% { clip-path: inset(19% 0 76% 0); }
+  25% { clip-path: inset(85% 0 34% 0); }
+  30% { clip-path: inset(54% 0 91% 0); }
+  35% { clip-path: inset(21% 0 47% 0); }
+  40% { clip-path: inset(76% 0 12% 0); }
+  45% { clip-path: inset(34% 0 65% 0); }
+  50% { clip-path: inset(92% 0 83% 0); }
+  55% { clip-path: inset(11% 0 45% 0); }
+  60% { clip-path: inset(67% 0 29% 0); }
+  65% { clip-path: inset(48% 0 72% 0); }
+  70% { clip-path: inset(81% 0 18% 0); }
+  75% { clip-path: inset(25% 0 96% 0); }
+  80% { clip-path: inset(59% 0 37% 0); }
+  85% { clip-path: inset(94% 0 52% 0); }
+  90% { clip-path: inset(15% 0 88% 0); }
+  95% { clip-path: inset(73% 0 41% 0); }
+  100% { clip-path: inset(38% 0 64% 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip-path: inset(65% 0 10% 0); }
+  5% { clip-path: inset(52% 0 74% 0); }
+  10% { clip-path: inset(79% 0 85% 0); }
+  15% { clip-path: inset(75% 0 5% 0); }
+  20% { clip-path: inset(67% 0 61% 0); }
+  25% { clip-path: inset(14% 0 79% 0); }
+  30% { clip-path: inset(1% 0 14% 0); }
+  35% { clip-path: inset(86% 0 30% 0); }
+  40% { clip-path: inset(23% 0 98% 0); }
+  45% { clip-path: inset(85% 0 72% 0); }
+  50% { clip-path: inset(71% 0 9% 0); }
+  55% { clip-path: inset(21% 0 15% 0); }
+  60% { clip-path: inset(4% 0 80% 0); }
+  65% { clip-path: inset(15% 0 61% 0); }
+  70% { clip-path: inset(60% 0 14% 0); }
+  75% { clip-path: inset(14% 0 55% 0); }
+  80% { clip-path: inset(10% 0 9% 0); }
+  85% { clip-path: inset(58% 0 30% 0); }
+  90% { clip-path: inset(70% 0 76% 0); }
+  95% { clip-path: inset(84% 0 15% 0); }
+  100% { clip-path: inset(31% 0 22% 0); }
+}
